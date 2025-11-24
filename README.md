@@ -52,7 +52,7 @@ uvicorn app.main:app --reload
 
 ### Добавить термин
 ```
-curl -X POST "http://127.0.0.1:8000/terms" \
+curl -s -X POST "http://127.0.0.1:8000/terms" \
      -H "Content-Type: application/json" \
      -d '{"keyword":"API","definition":"Application Programming Interface"}' | jq
 ```
@@ -60,19 +60,19 @@ curl -X POST "http://127.0.0.1:8000/terms" \
 
 ### Получить список терминов
 ```
-curl http://127.0.0.1:8000/terms | jq
+curl -s http://127.0.0.1:8000/terms | jq
 ```
 ![GET](/images/get.png)
 
 ### Получить термин по ключу
 ```
-curl http://127.0.0.1:8000/terms/API | jq
+curl -s http://127.0.0.1:8000/terms/API | jq
 ```
 ![GET key](/images/getkey.png)
 
 ### Обновить термин
 ```
-curl -X PUT "http://127.0.0.1:8000/terms/API" \
+curl -s -X PUT "http://127.0.0.1:8000/terms/API" \
      -H "Content-Type: application/json" \
      -d '{"definition":"Обновлённое описание"}' | jq
 ```
@@ -80,7 +80,7 @@ curl -X PUT "http://127.0.0.1:8000/terms/API" \
 
 ### Удалить термин
 ```
-curl -X DELETE "http://127.0.0.1:8000/terms/API" | jq
+curl -s -X DELETE "http://127.0.0.1:8000/terms/API"
 ```
 ![DELETE](/images/delete.png)
 
